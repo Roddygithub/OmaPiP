@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.3] - 2026-11-29
+
+- Publish a `validation-report` artifact with the commit, ref, run and per-job results, so marketplace verification can bind a validation run to its exact commit.
+
 ## [0.2.2] - 2026-11-22
 
 - Escalate the update checker to SIGKILL when its SIGTERM deadline is ignored instead of sending another SIGTERM.
