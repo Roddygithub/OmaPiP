@@ -405,9 +405,11 @@ Item {
     root.verifyProcessStarted = false
     root.verifyProcessCancelRequested = false
     root.verifyProcessBusy = true
-    // Cap the JSON while it is read: the collector never holds more than
-    // maxClientsBytes, and an over-long answer is rejected instead of parsed.
-    verifyProcess.command = ["/bin/sh", "-c",
+    // Cap the JSON while it is read, and put the pipeline under its own
+    // deadline: `timeout` supervises the whole group, so cancellation reaches
+    // hyprctl and head instead of stopping at a wrapper shell and leaving the
+    // child alive. An over-long answer is rejected instead of parsed.
+    verifyProcess.command = ["timeout", "-k", "1", "4", "/bin/sh", "-c",
       "out=$(hyprctl clients -j | head -c " + (root.maxClientsBytes + 1) + "); "
       + "[ ${#out} -le " + root.maxClientsBytes + " ] || exit 1; printf '%s' \"$out\""]
     verifyProcess.running = true

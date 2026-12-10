@@ -1,5 +1,9 @@
 # Changelog
 
+## [0.2.4] - 2026-12-10
+
+- Run the `hyprctl clients -j` verification under `timeout -k 1 4`, so cancellation and the deadline reach the whole pipeline instead of stopping at a wrapper shell and leaving `hyprctl`/`head` alive when it stalls.
+
 ## [0.2.3] - 2026-11-29
 
 - Publish a `validation-report` artifact with the commit, ref, run and per-job results, so marketplace verification can bind a validation run to its exact commit.
