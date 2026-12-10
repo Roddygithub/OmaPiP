@@ -90,5 +90,14 @@ assert(eventHook.includes('root.pickerVisible || root.viewerVisible'), 'event tr
 assert(eventHook.includes('root.syncSources()') && !eventHook.includes('refreshSource()'),
   'model events sync state without re-entering the forced refresh')
 
+// Cancellation must reach the whole verification pipeline, not just a wrapper
+// shell: the command is supervised by timeout so a stalled hyprctl/head pair
+// dies with it.
+const verifyBody = functionBody(panelSource, 'function onConfigurationExited(', 'function onVerificationExited(')
+assert(verifyBody.includes('verifyProcess.command = ["timeout", "-k", "1", "4", "/bin/sh", "-c"'),
+  'verification pipeline runs under a process-group deadline')
+assert(verifyBody.includes('hyprctl clients -j | head -c'), 'verification still caps the clients JSON')
+
+
 console.log(`\n${passed} passed, ${failed} failed`)
 if (failed > 0) process.exit(1)
